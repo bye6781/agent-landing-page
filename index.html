@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>交易研究专栏 · 渠道合伙人招募</title>
+<style>
+  :root {
+    --bg-primary: #0a1628;
+    --bg-secondary: #0f1f3a;
+    --bg-card: #132744;
+    --bg-card-hover: #1a3560;
+    --gold: #c9a84c;
+    --gold-light: #e0c87a;
+    --gold-dim: #a68b3c;
+    --text-primary: #e8edf5;
+    --text-secondary: #a0b4cc;
+    --text-muted: #6b7f99;
+    --accent-blue: #3b82f6;
+    --accent-green: #22c55e;
+    --accent-red: #ef4444;
+    --accent-orange: #f59e0b;
+    --border: rgba(255,255,255,0.06);
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow-card: 0 4px 24px rgba(0,0,0,0.3);
+    --shadow-gold: 0 0 40px rgba(201,168,76,0.1);
+    --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior:smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== Grid Background ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== Container ===== */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    padding: 100px 0 80px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border: 1px solid var(--gold-dim);
+    border-radius: 100px;
+    color: var(--gold-light);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    background: rgba(201,168,76,0.06);
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 .gold { color: var(--gold); }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin: 0 auto 36px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 40px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color: #0a1628;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: var(--transition);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.2);
+    cursor: pointer;
+    border: none;
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.35);
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 56px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* ===== Section Common ===== */
+  .section {
+    padding: 80px 0;
+  }
+
+  .section-label {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-desc {
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin-bottom: 48px;
+    font-size: 1.05rem;
+  }
+
+  /* ===== Pricing Cards ===== */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .pricing-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(201,168,76,0.2);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-gold);
+  }
+
+  .pricing-card.featured {
+    border-color: rgba(201,168,76,0.4);
+    background: linear-gradient(180deg, rgba(201,168,76,0.08), var(--bg-card));
+  }
+
+  .pricing-card.featured::before {
+    content: '推荐';
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 4px 12px;
+    background: var(--gold);
+    color: #0a1628;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 100px;
+  }
+
+  .pricing-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .pricing-duration {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .pricing-price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 4px;
+    font-family: "SF Mono", "Menlo", monospace;
+  }
+
+  .pricing-price-unit {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .pricing-save {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(34,197,94,0.12);
+    color: var(--accent-green);
+    font-size: 13px;
+    border-radius: 100px;
+    margin: 16px 0;
+    font-weight: 500;
+  }
+
+  .pricing-bonus {
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 8px;
+  }
+
+  .pricing-bonus span { color: var(--gold-light); }
+
+  /* ===== Commission Table ===== */
+  .commission-table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+  }
+
+  .commission-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    font-size: 15px;
+  }
+
+  .commission-table th {
+    background: rgba(201,168,76,0.08);
+    padding: 16px 20px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--gold-light);
+    white-space: nowrap;
+    border-bottom: 2px solid rgba(201,168,76,0.15);
+  }
+
+  .commission-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .commission-table tr:last-child td { border-bottom: none; }
+
+  .commission-table .highlight-row {
+    background: rgba(201,168,76,0.05);
+  }
+
+  .commission-table .rate-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .rate-30 { background: rgba(59,130,246,0.15); color: #60a5fa; }
+  .rate-38 { background: rgba(245,158,11,0.15); color: #fbbf24; }
+  .rate-45 { background: rgba(239,68,68,0.15); color: #f87171; }
+
+  /* ===== Advantages ===== */
+  .advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+  }
+
+  .advantage-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    transition: var(--transition);
+  }
+
+  .advantage-card:hover {
+    border-color: rgba(201,168,76,0.25);
+    transform: translateY(-2px);
+  }
+
+  .advantage-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .advantage-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .advantage-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ===== Lock Highlight ===== */
+  .lock-highlight {
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.03));
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: var(--radius-lg);
+    padding: 36px 40px;
+    text-align: center;
+    margin-top: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lock-highlight::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .lock-highlight h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .lock-highlight p {
+    color: var(--text-secondary);
+    position: relative;
+    font-size: 1.05rem;
+  }
+
+  .lock-highlight .gold { color: var(--gold); font-weight: 700; }
+
+  /* ===== Red Lines ===== */
+  .redlines-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .redline-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: var(--transition);
+  }
+
+  .redline-item:hover {
+    border-color: rgba(239,68,68,0.3);
+  }
+
+  .redline-num {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    background: rgba(239,68,68,0.12);
+    color: var(--accent-red);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .redline-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .redline-text strong { color: var(--accent-red); }
+
+  /* ===== Risk Warning ===== */
+  .risk-warning {
+    background: rgba(239,68,68,0.06);
+    border: 1px solid rgba(239,68,68,0.2);
+    border-left: 4px solid var(--accent-red);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-top: 24px;
+  }
+
+  .risk-warning h4 {
+    color: var(--accent-red);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .risk-warning p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ===== FAQ ===== */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .faq-item:hover {
+    border-color: rgba(201,168,76,0.2);
+  }
+
+  .faq-question {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    user-select: none;
+  }
+
+  .faq-arrow {
+    font-size: 12px;
+    color: var(--text-muted);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    margin-left: 16px;
+  }
+
+  .faq-item.open .faq-arrow {
+    transform: rotate(180deg);
+    color: var(--gold);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 200px;
+  }
+
+  .faq-answer-inner {
+    padding: 0 24px 20px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ===== CTA Section ===== */
+  .cta-section {
+    text-align: center;
+    padding: 100px 0;
+    position: relative;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .cta-section p {
+    color: var(--text-secondary);
+    margin-bottom: 36px;
+    font-size: 1.05rem;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center;
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .footer a {
+    color: var(--gold-dim);
+    text-decoration: none;
+  }
+
+  /* ===== Animations ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate {
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .animate-delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .animate-delay-2 { animation-delay: 0.2s; opacity: 0; }
+  .animate-delay-3 { animation-delay: 0.3s; opacity: 0; }
+  .animate-delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    .hero { padding: 60px 0 50px; }
+    .hero-stats { gap: 32px; margin-top: 40px; }
+    .section { padding: 56px 0; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .advantages-grid { grid-template-columns: 1fr 1fr; }
+    .redlines-list { grid-template-columns: 1fr; }
+    .lock-highlight { padding: 28px 24px; }
+    .commission-table th, .commission-table td { padding: 10px 14px; font-size: 13px; }
+  }
+
+  @media (max-width: 480px) {
+    .advantages-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.6rem; }
+    .section-title { font-size: 1.4rem; }
+    .hero-cta { padding: 14px 32px; font-size: 14px; }
+    .cta-section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge animate">📊 渠道合伙人招募</div>
+    <h1 class="animate animate-delay-1">
+      低风险金融知识付费<br>
+      <span class="gold">长期被动收益</span>分销代理
+    </h1>
+    <p class="hero-subtitle animate animate-delay-2">
+      纯会员订阅分成，不靠券商开户引流，合规更安全。客户终身绑定，续费持续收益，阶梯佣金最高 45%。
+    </p>
+    <a href="#contact" class="hero-cta animate animate-delay-3">
+      了解合作详情 →
+    </a>
+    <div class="hero-stats animate animate-delay-4">
+      <div class="hero-stat">
+        <div class="hero-stat-number">45%</div>
+        <div class="hero-stat-label">最高佣金比例</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">终身</div>
+        <div class="hero-stat-label">客户绑定归属</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">每月5号</div>
+        <div class="hero-stat-label">准时结算</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 项目简介 ===== -->
+<section class="section" id="intro">
+  <div class="container">
+    <div class="section-label">项目简介</div>
+    <h2 class="section-title">知识付费专栏，非投资建议</h2>
+    <p class="section-desc">
+      本项目核心业务为金融市场行情研究、交易技术教学、风控工具资料付费会员专栏。主营依靠会员订阅费变现，弱化境外券商开户引流，大幅降低推广合规风险。
+    </p>
+    <div class="advantages-grid">
+      <div class="advantage-card">
+        <span class="advantage-icon">📖</span>
+        <h3 class="advantage-title">知识付费本质</h3>
+        <p class="advantage-desc">不提供确定性交易买卖指令，不属于投资荐股或喊单服务，合规风险极低。</p>
+      </div>
+      <div class="advantage-card">
+        <span class="advantage-icon">👥</span>
+        <h3 class="advantage-title">适合人群广泛</h3>
+        <p class="advantage-desc">线上博主、社群运营、外汇同行、IB 代理均可参与，长期稳定副业变现。</p>
+      </div>
+      <div class="advantage-card">
+        <span class="advantage-icon">🛡️</span>
+        <h3 class="advantage-title">弱化券商引流</h3>
+        <p class="advantage-desc">开户仅为存量会员内部福利，推广人无需主动对外宣传，降低封号与监管风险。</p>
+      </div>
+      <div class="advantage-card">
+        <span class="advantage-icon">🔄</span>
+        <h3 class="advantage-title">续费持续收益</h3>
+        <p class="advantage-desc">客户首次付费即终身绑定归属，后续每次续费你都持续获得佣金。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 会员定价 ===== -->
+<section class="section" id="pricing" style="background: var(--bg-secondary);">
+  <div class="container">
+    <div class="section-label">统一定价</div>
+    <h2 class="section-title">全渠道统一价格，禁止私自调价</h2>
+    <p class="section-desc">以下为官方唯一对外售价，所有代理须严格执行。</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3 class="pricing-name">月卡</h3>
+        <p class="pricing-duration">按月订阅，灵活体验</p>
+        <div class="pricing-price">960</div>
+        <div class="pricing-price-unit">RMB / 月（约 140U）</div>
+        <p class="pricing-bonus">佣金提成 <span>288 元/单</span></p>
+      </div>
+      <div class="pricing-card featured">
+        <h3 class="pricing-name">年卡</h3>
+        <p class="pricing-duration">12 个月 · 性价比之选</p>
+        <div class="pricing-price">7,680</div>
+        <div class="pricing-price-unit">RMB / 年</div>
+        <div class="pricing-save">🎁 享 8 折优惠 + 专属账户风控规划</div>
+        <p class="pricing-bonus">佣金提成 <span>2,304 元/单</span></p>
+      </div>
+      <div class="pricing-card">
+        <h3 class="pricing-name">季卡</h3>
+        <p class="pricing-duration">3 个月 · 直接立省 400 元</p>
+        <div class="pricing-price">2,480</div>
+        <div class="pricing-price-unit">RMB / 季</div>
+        <p class="pricing-bonus">佣金提成 <span>744 元/单</span></p>
+      </div>
+    </div>
+    <div class="risk-warning" style="margin-top: 32px;">
+      <h4>🆓 新人引流福利</h4>
+      <p>7 天专栏免费体验，体验订单不计入佣金结算。仅实收付费订单结算佣金。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 佣金阶梯 ===== -->
+<section class="section" id="commission">
+  <div class="container">
+    <div class="section-label">分润规则</div>
+    <h2 class="section-title">阶梯佣金 + 永久升级机制</h2>
+    <p class="section-desc">客户通过专属推广链接付费后终身锁定归属，后续每一次续费均可拿到对应佣金。</p>
+
+    <div class="commission-table-wrap">
+      <table class="commission-table">
+        <thead>
+          <tr>
+            <th>月度成交单数</th>
+            <th>佣金比例</th>
+            <th>月卡提成</th>
+            <th>季卡提成</th>
+            <th>年卡提成</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1 ~ 5 单</td>
+            <td><span class="rate-badge rate-30">30%</span></td>
+            <td>288 元</td>
+            <td>744 元</td>
+            <td>2,304 元</td>
+          </tr>
+          <tr>
+            <td>6 ~ 15 单</td>
+            <td><span class="rate-badge rate-38">38%</span></td>
+            <td colspan="3" style="color: var(--text-muted);">按比例递增</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>≥ 16 单</td>
+            <td><span class="rate-badge rate-45">45%</span></td>
+            <td colspan="3" style="color: var(--text-muted);">按比例递增</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="lock-highlight">
+      <h3>🔒 累计成交满 <span class="gold">10 单</span>，永久锁定 <span class="gold">45%</span> 最高佣金</h3>
+      <p>后续不再受月度单数考核限制，所有订单均按最高档位结算。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 核心优势 ===== -->
+<section class="section" id="advantages" style="background: var(--bg-secondary);">
+  <div class="container">
+    <div class="section-label">核心优势</div>
+    <h2 class="section-title">为什么选择我们？</h2>
+    <p class="section-desc">四大核心优势，让推广更安全、收益更稳定。</p>
+    <div class="advantages-grid">
+      <div class="advantage-card">
+        <span class="advantage-icon">🔗</span>
+        <h3 class="advantage-title">客户终身绑定</h3>
+        <p class="advantage-desc">首次付费即永久绑定归属关系，后续每一次续费你都持续获得佣金，实现真正的被动收益复利增长。</p>
+      </div>
+      <div class="advantage-card">
+        <span class="advantage-icon">🏆</span>
+        <h3 class="advantage-title">达标永久锁档</h3>
+        <p class="advantage-desc">累计满 10 单即永久锁定 45% 最高佣金档位，不再受月度考核限制，安心推广无压力。</p>
+      </div>
+      <div class="advantage-card">
+        <span class="advantage-icon">🛡️</span>
+        <h3 class="advantage-title">合规推广更安全</h3>
+        <p class="advantage-desc">纯知识付费订阅模式，不靠券商开户引流，大幅降低封号、合规和监管风险。</p>
+      </div>
+      <div class="advantage-card">
+        <span class="advantage-icon">📅</span>
+        <h3 class="advantage-title">每月准时结算</h3>
+        <p class="advantage-desc">每月 5 号固定结算，账目清晰无纠纷。满 300 元即可提现，不足金额顺延合并结算。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 合作红线 ===== -->
+<section class="section" id="rules">
+  <div class="container">
+    <div class="section-label">合规要求</div>
+    <h2 class="section-title">合作红线（违规即终止合作）</h2>
+    <p class="section-desc">以下规则必须严格遵守，违规直接停发佣金并终止合作。</p>
+    <div class="redlines-list">
+      <div class="redline-item">
+        <span class="redline-num">1</span>
+        <span class="redline-text"><strong>禁用夸大宣传词汇</strong>：高胜率、稳赚、保本、喊单、入场点位、交易指导、必盈利等金融话术一律禁止。</span>
+      </div>
+      <div class="redline-item">
+        <span class="redline-num">2</span>
+        <span class="redline-text"><strong>禁止主动引流开户</strong>：不得对外引导陌生用户开通境外券商，开户仅限老会员内部福利。</span>
+      </div>
+      <div class="redline-item">
+        <span class="redline-num">3</span>
+        <span class="redline-text"><strong>必须附带风险提示</strong>：所有推广物料须附带标准风险提示，不可删减修改。</span>
+      </div>
+      <div class="redline-item">
+        <span class="redline-num">4</span>
+        <span class="redline-text"><strong>禁止伪造刷单</strong>：伪造订单、刷单套佣一经查实，扣除全部未结算收益。</span>
+      </div>
+      <div class="redline-item">
+        <span class="redline-num">5</span>
+        <span class="redline-text"><strong>禁止私自改价</strong>：对外宣传必须严格使用官方版本定价与优惠政策。</span>
+      </div>
+    </div>
+
+    <div class="risk-warning">
+      <h4>⚠️ 标准强制风险提示（所有物料必须放置）</h4>
+      <p>本专栏仅为金融市场行情研究、交易技术科普、风控工具资料分享，<strong>不构成任何投资交易建议</strong>；外汇、贵金属跨境交易属于高风险投资，国内无合规交易渠道，存在本金全额亏损风险，请自主审慎决策，过往内容不代表未来市场走势。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq" style="background: var(--bg-secondary);">
+  <div class="container">
+    <div class="section-label">常见问题</div>
+    <h2 class="section-title">FAQ</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          7 天免费体验会不会计算佣金？
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer"><div class="faq-answer-inner">不会，仅实收付费订单才会结算佣金。</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          客户后续续费，佣金还会给到原推广人吗？
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer"><div class="faq-answer-inner">会，客户终身绑定首次推广渠道，所有续费持续结算佣金。</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          佣金档位每个月都会重新考核吗？
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer"><div class="faq-answer-inner">普通代理按月考核，累计成交 10 单后永久锁定 45% 最高佣金，不再考核。</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          可以主动引导陌生用户去券商开户吗？
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer"><div class="faq-answer-inner">不可以，开户仅作为老会员内部福利，禁止对外主动引流开户。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <h2>准备好开启被动收益了吗？</h2>
+    <p>纯订阅分润，终身客户绑定，最高 45% 阶梯佣金。<br>合规推广更安全，每月准时结算。</p>
+    <a class="hero-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">
+      立即咨询合作 →
+    </a>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container">
+    <p>本页面内容仅供参考，不构成任何投资交易建议。</p>
+    <p style="margin-top: 4px;">© 交易研究专栏 · 渠道合伙人合作手册（官方唯一准则版）</p>
+  </div>
+</footer>
+
+<script>
+  function toggleFAQ(el) {
+    const item = el.parentElement;
+    const wasOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    // Toggle clicked
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // Intersection Observer for scroll animations
+  const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -40px 0px' };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.section, .cta-section').forEach(el => {
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
